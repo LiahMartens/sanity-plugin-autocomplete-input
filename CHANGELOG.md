@@ -3,6 +3,13 @@
 > **Note:** v3.0.0+ is maintained by [@srothgan](https://github.com/srothgan) as a fork.  
 > v1.x - v2.x were created by [@LiamMartens](https://github.com/LiamMartens) in the [original repository](https://github.com/LiamMartens/sanity-plugin-autocomplete-input).
 
+## v3.1.1
+
+- **Tooling:** Replaced Prettier with Oxfmt for code formatting (Rust-based, significantly faster)
+- **Linting:** Added Oxlint alongside ESLint (Rust-based linter, still in development)
+- **Dependencies:** Removed Prettier and related ESLint plugins
+- **Documentation:** Updated CONTRIBUTING.md and README.md to reflect new tooling
+
 ## v3.1.0
 
 - **Build:** Migrated from SWC to @sanity/pkg-utils for improved build reliability

@@ -1,17 +1,20 @@
 {
   "name": "@srothgan/sanity-plugin-autocomplete-input",
-  "version": "3.1.0",
+  "version": "3.1.1",
   "description": "Autocomplete input plugin for Sanity",
   "keywords": [
-    "sanity",
-    "sanity-plugin",
     "autocomplete",
     "input",
-    "v4",
-    "v5",
     "maintained",
-    "sanity-v5"
+    "sanity",
+    "sanity-plugin",
+    "sanity-v5",
+    "v4",
+    "v5"
   ],
+  "bugs": {
+    "url": "https://github.com/srothgan/srothgan-sanity-plugin-autocomplete-input/issues"
+  },
   "license": "MIT",
   "author": "Simon Rothgang <simonrothgang@gmail.com>",
   "contributors": [
@@ -21,8 +24,21 @@
       "url": "https://github.com/LiamMartens"
     }
   ],
-  "sideEffects": false,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/srothgan/srothgan-sanity-plugin-autocomplete-input"
+  },
+  "files": [
+    "dist",
+    "sanity.json",
+    "src",
+    "v2-incompatible.js"
+  ],
   "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "exports": {
     ".": {
       "source": "./src/index.ts",
@@ -32,15 +48,6 @@
     },
     "./package.json": "./package.json"
   },
-  "main": "./dist/index.cjs",
-  "module": "./dist/index.js",
-  "types": "./dist/index.d.ts",
-  "files": [
-    "dist",
-    "sanity.json",
-    "src",
-    "v2-incompatible.js"
-  ],
   "publishConfig": {
     "exports": {
       ".": {
@@ -53,19 +60,13 @@
   },
   "scripts": {
     "build": "plugin-kit verify-package --silent && pkg-utils build --strict --check --clean",
-    "format": "prettier --write --cache --ignore-unknown .",
-    "format:check": "prettier --check --cache --ignore-unknown .",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
     "link-watch": "plugin-kit link-watch",
-    "lint": "eslint .",
+    "lint": "oxlint && eslint .",
+    "lint:fix": "oxlint --fix && eslint . --fix",
     "prepublishOnly": "npm run build",
     "watch": "pkg-utils watch --strict"
-  },
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/srothgan/srothgan-sanity-plugin-autocomplete-input"
-  },
-  "bugs": {
-    "url": "https://github.com/srothgan/srothgan-sanity-plugin-autocomplete-input/issues"
   },
   "dependencies": {
     "@sanity/incompatible-plugin": "^1.0.5",
@@ -77,6 +78,7 @@
   "devDependencies": {
     "@eslint/eslintrc": "^3.2.0",
     "@eslint/js": "^9.39.2",
+    "@oxlint/migrate": "^1.36.0",
     "@sanity/pkg-utils": "^10.2.3",
     "@sanity/plugin-kit": "^4.0.20",
     "@sanity/ui": "^3.1.11",
@@ -84,13 +86,12 @@
     "@typescript-eslint/eslint-plugin": "^8.50.1",
     "@typescript-eslint/parser": "^8.50.1",
     "eslint": "^9.39.2",
-    "eslint-config-prettier": "^10.1.8",
     "eslint-config-sanity": "^7.1.4",
-    "eslint-plugin-prettier": "^5.5.4",
+    "eslint-plugin-oxlint": "^1.36.0",
     "eslint-plugin-react": "^7.37.5",
     "eslint-plugin-react-hooks": "^7.0.1",
-    "prettier": "^3.7.4",
-    "prettier-plugin-packagejson": "^2.5.20",
+    "oxfmt": "^0.21.0",
+    "oxlint": "^1.36.0",
     "react": "^19.2.3",
     "react-dom": "^19.2.3",
     "sanity": "^5.1.0",
@@ -102,10 +103,10 @@
     "react": "^18 || ^19",
     "sanity": "^4 || ^5"
   },
+  "browserslist": "extends @sanity/browserslist-config",
   "engines": {
     "node": ">=18"
   },
-  "browserslist": "extends @sanity/browserslist-config",
   "sanityPlugin": {
     "verifyPackage": {
       "eslintImports": false

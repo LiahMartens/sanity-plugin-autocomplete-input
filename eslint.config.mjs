@@ -1,5 +1,6 @@
 import {FlatCompat} from '@eslint/eslintrc'
 import js from '@eslint/js'
+import oxlint from 'eslint-plugin-oxlint'
 import path from 'path'
 import {fileURLToPath} from 'url'
 
@@ -28,7 +29,7 @@ export default [
     'sanity/typescript',
     'sanity/react',
     'plugin:react-hooks/recommended',
-    'plugin:prettier/recommended',
     'plugin:react/jsx-runtime',
   ),
+  ...oxlint.configs['flat/recommended'], // oxlint should be the last one
 ]

@@ -7,12 +7,33 @@ Thanks for your interest in contributing! This is a maintained fork of the origi
 1. **Fork and clone** the repository
 2. **Install dependencies**: `npm install`
 3. **Make your changes** in the `src/` directory
-4. **Build**: `npm run build`
-5. **Test locally**: `npm pack` and install in a test project
-6. **Lint and format**: `npm run lint` and `npm run format`
+4. **Lint and format**: `npm run lint` and `npm run format`
+5. **Build**: `npm run build`
+6. **Test locally**: `npm pack` and install in a test project
 7. **Submit a PR** with a clear description
 
 ## Development
+
+### Branching Strategy
+
+- **main**: Production-ready code, protected branch
+- **Feature branches**: Create from `main` with descriptive names
+  - `feature/autocomplete-improvement`
+  - `fix/input-keystroke-bug`
+  - `docs/update-readme`
+  - `chore/update-dependencies`
+
+```bash
+# Create a feature branch
+git checkout main
+git pull origin main
+git checkout -b feature/your-feature-name
+
+# Make changes, commit, and push
+git add .
+git commit -m "feat: add your feature"
+git push origin feature/your-feature-name
+```
 
 ### Project Structure
 
@@ -25,11 +46,13 @@ docs/              # Documentation and images
 ### Build Commands
 
 ```bash
-npm run build       # Build with @sanity/pkg-utils (handles both JS and types)
-npm run watch       # Watch mode for development
-npm run link-watch  # Link plugin to another project and watch for changes
-npm run lint        # Check code quality
-npm run format      # Format code with Prettier (auto-cached)
+npm run format:check  # Check formatting without making changes
+npm run format        # Format code with Oxfmt
+npm run lint          # Run Oxlint and ESLint for code quality
+npm run lint:fix      # Auto-fix linting issues with Oxlint and ESLint
+npm run build         # Build with @sanity/pkg-utils (handles both JS and types)
+npm run watch         # Watch mode for development
+npm run link-watch    # Link plugin to another project and watch for changes
 ```
 
 ### Testing Changes Locally
@@ -46,8 +69,8 @@ npm install /path/to/srothgan-sanity-plugin-autocomplete-input-x.y.z.tgz
 
 - **TypeScript**: Use proper types, avoid `any`
 - **React**: Follow React hooks best practices
-- **Formatting**: Prettier handles this automatically
-- **Linting**: ESLint catches common issues
+- **Formatting**: Oxfmt handles this automatically (Rust-based, extremely fast)
+- **Linting**: Oxlint (primary, Rust-based linter in development) and ESLint (secondary)
 
 ## Pull Request Guidelines
 

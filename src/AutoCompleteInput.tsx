@@ -98,7 +98,11 @@ export const AutoCompleteInput = (props: InputProps): React.ReactElement => {
       if (Array.isArray(results)) {
         const transformedResults = transform ? transform(results) : results
         const compactedValues = compact(transformedResults.map((doc) => get(doc, 'value')))
-        setOptions(compactedValues.map((optionValue) => ({value: String(optionValue)})))
+        setOptions(
+          compactedValues.map((optionValue) => ({
+            value: String(optionValue),
+          })),
+        )
         setLoading(false)
       }
     })
