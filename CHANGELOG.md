@@ -3,6 +3,14 @@
 > **Note:** v3.0.0+ is maintained by [@srothgan](https://github.com/srothgan) as a fork.  
 > v1.x - v2.x were created by [@LiamMartens](https://github.com/LiamMartens) in the [original repository](https://github.com/LiamMartens/sanity-plugin-autocomplete-input).
 
+## v3.1.2
+
+- **Linting:** Replaced ESLint with Oxlint as primary linter (ESLint retained only for import sorting)
+- **Dependencies:** Removed unused packages
+  - Removed `just-pick` (unused utility)
+  - Removed `@eslint/eslintrc`, `@eslint/js`, `eslint-config-sanity`, `eslint-plugin-oxlint`, `eslint-plugin-react`, `eslint-plugin-react-hooks`
+- **Documentation:** Updated CONTRIBUTING.md, README.md and PR Template to reflect Oxlint usage
+
 ## v3.1.1
 
 - **Tooling:** Replaced Prettier with Oxfmt for code formatting (Rust-based, significantly faster)

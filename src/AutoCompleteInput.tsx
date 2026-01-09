@@ -73,7 +73,6 @@ export const AutoCompleteInput = (props: InputProps): React.ReactElement => {
 
   useEffect(() => {
     if (schemaType.options?.options) {
-      // eslint-disable-next-line react-hooks/set-state-in-effect
       setOptions(schemaType.options.options)
       setLoading(false)
       return

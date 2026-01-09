@@ -1,7 +1,7 @@
 # @srothgan/sanity-plugin-autocomplete-input
 
 [![npm version](https://img.shields.io/npm/v/@srothgan/sanity-plugin-autocomplete-input)](https://www.npmjs.com/package/@srothgan/sanity-plugin-autocomplete-input)
-[![npm downloads](https://img.shields.io/npm/dt/@srothgan/sanity-plugin-autocomplete-input)](https://www.npmjs.com/package/@srothgan/sanity-plugin-autocomplete-input)
+[![npm downloads](https://img.shields.io/npm/dm/@srothgan/sanity-plugin-autocomplete-input)](https://www.npmjs.com/package/@srothgan/sanity-plugin-autocomplete-input)
 [![license](https://img.shields.io/npm/l/@srothgan/sanity-plugin-autocomplete-input)](./LICENSE)
 [![Original Repository](https://img.shields.io/badge/original-LiamMartens%2Fsanity--plugin--autocomplete--input-blue)](https://github.com/LiamMartens/sanity-plugin-autocomplete-input)
 
@@ -172,7 +172,7 @@ This maintained fork includes the following enhancements:
 - **React 18 & 19 Support**: Works with React 18 (Sanity v4) and React 19 (Sanity v5)
 - **Modern Build Tooling**: Migrated from Babel to SWC for faster builds
 - **TypeScript 5.9**: Updated to latest TypeScript with improved type safety
-- **Rust-based Tooling**: Using Oxfmt for formatting and Oxlint for linting (alongside ESLint)
+- **Rust-based Tooling**: Using Oxfmt for formatting and Oxlint for linting
 
 ### Maintained & Active
 

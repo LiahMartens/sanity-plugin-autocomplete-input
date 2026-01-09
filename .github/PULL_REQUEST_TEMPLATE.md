@@ -18,13 +18,13 @@
 
 Fixes #<!-- issue number -->
 
-## Checklist
+## Pre-submission checklist
 
-- [ ] I've tested my changes locally using `npm pack`
-- [ ] `npm run build` completes without errors
-- [ ] `npm run lint` passes
-- [ ] I've updated documentation (if needed)
-- [ ] My changes follow the project's code standards
+- [ ] Tested locally with `npm pack` and in a test Studio
+- [ ] `npm run format` applied
+- [ ] `npm run lint:fix` applied
+- [ ] `npm run build` passes without errors
+- [ ] Documentation updated for user-facing changes
 
 ## Testing
 
