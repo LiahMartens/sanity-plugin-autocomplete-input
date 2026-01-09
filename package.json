@@ -1,62 +1,110 @@
 {
-  "name": "sanity-plugin-autocomplete-input",
-  "version": "2.0.0",
-  "license": "MIT",
-  "type": "module",
-  "types": "./lib/index.d.ts",
-  "module": "./lib/index.js",
-  "exports": {
-    ".": {
-      "types": "./lib/index.d.ts",
-      "import": "./lib/index.js",
-      "default": "./lib/index.js"
-    }
+  "name": "@srothgan/sanity-plugin-autocomplete-input",
+  "version": "3.1.2",
+  "description": "Autocomplete input plugin for Sanity",
+  "keywords": [
+    "autocomplete",
+    "input",
+    "maintained",
+    "sanity",
+    "sanity-plugin",
+    "sanity-v5",
+    "v4",
+    "v5"
+  ],
+  "bugs": {
+    "url": "https://github.com/srothgan/srothgan-sanity-plugin-autocomplete-input/issues"
   },
-  "browserslist": "> 0.5%, last 2 versions, not dead",
-  "files": [
-    "lib"
+  "license": "MIT",
+  "author": "Simon Rothgang <simonrothgang@gmail.com>",
+  "contributors": [
+    {
+      "name": "Liam Martens",
+      "email": "liam@freighter.studio",
+      "url": "https://github.com/LiamMartens"
+    }
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/LiamMartens/sanity-plugin-autocomplete-input"
+    "url": "https://github.com/srothgan/srothgan-sanity-plugin-autocomplete-input"
   },
-  "bugs": {
-    "url": "https://github.com/LiamMartens/sanity-plugin-autocomplete-input/issues"
+  "files": [
+    "dist",
+    "sanity.json",
+    "src",
+    "v2-incompatible.js"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "source": "./src/index.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
   },
-  "author": {
-    "name": "Liam Martens",
-    "email": "liam@freighter.studio"
-  },
-  "devDependencies": {
-    "@sanity/ui": "^1.9.3",
-    "@swc/cli": "^0.1.63",
-    "@swc/core": "^1.3.99",
-    "@types/node": "^20.9.4",
-    "@types/react": "^18.2.38",
-    "@types/react-dom": "^18.2.17",
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0",
-    "sanity": "^3.0.0",
-    "styled-components": "^6.1.1",
-    "typescript": "~5.3.2"
-  },
-  "peerDependencies": {
-    "@sanity/ui": "^1.0.0",
-    "react": ">=18.0.0",
-    "react-dom": ">=18.0.0",
-    "sanity": "^3.0.0",
-    "styled-components": "^6.0.0"
-  },
-  "dependencies": {
-    "just-compact": "^3.2.0",
-    "just-pick": "^4.2.0",
-    "just-safe-get": "^4.2.0",
-    "just-unique": "^4.2.0",
-    "npm-run-all": "^4.1.5"
+  "publishConfig": {
+    "exports": {
+      ".": {
+        "import": "./dist/index.js",
+        "require": "./dist/index.cjs",
+        "default": "./dist/index.js"
+      },
+      "./package.json": "./package.json"
+    }
   },
   "scripts": {
-    "build:js": "swc ./src -d ./lib",
-    "build:types": "tsc -p .",
-    "build": "run-p build:*"
+    "build": "plugin-kit verify-package --silent && pkg-utils build --strict --check --clean",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
+    "link-watch": "plugin-kit link-watch",
+    "lint": "oxlint && npm run lint:imports",
+    "lint:fix": "oxlint --fix",
+    "lint:imports": "eslint --config import-sort.config.js src/**/*.ts src/**/*.tsx",
+    "prepublishOnly": "npm run build",
+    "watch": "pkg-utils watch --strict"
+  },
+  "dependencies": {
+    "@sanity/incompatible-plugin": "^1.0.5",
+    "just-compact": "^3.2.0",
+    "just-safe-get": "^4.2.0",
+    "just-unique": "^4.2.0"
+  },
+  "devDependencies": {
+    "@oxlint/migrate": "^1.36.0",
+    "@sanity/pkg-utils": "^10.2.3",
+    "@sanity/plugin-kit": "^4.0.20",
+    "@sanity/ui": "^3.1.11",
+    "@types/react": "^19.2.7",
+    "@typescript-eslint/eslint-plugin": "^8.50.1",
+    "@typescript-eslint/parser": "^8.50.1",
+    "eslint": "^9.39.2",
+    "eslint-plugin-simple-import-sort": "^12.1.1",
+    "oxfmt": "^0.21.0",
+    "oxlint": "^1.36.0",
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3",
+    "sanity": "^5.1.0",
+    "styled-components": "^6.1.19",
+    "typescript": "^5.9.3"
+  },
+  "peerDependencies": {
+    "@sanity/ui": "^2 || ^3",
+    "react": "^18 || ^19",
+    "sanity": "^4 || ^5"
+  },
+  "browserslist": "extends @sanity/browserslist-config",
+  "engines": {
+    "node": ">=18"
+  },
+  "sanityPlugin": {
+    "verifyPackage": {
+      "eslintImports": false
+    }
   }
 }

@@ -1,0 +1,38 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "react", "import"],
+  "categories": {
+    "correctness": "error",
+    "suspicious": "warn",
+    "pedantic": "warn"
+  },
+  "env": {
+    "browser": true,
+    "es2021": true,
+    "node": true
+  },
+  "ignorePatterns": [
+    "*.js",
+    ".eslintrc.js",
+    "commitlint.config.js",
+    "dist/**",
+    "lint-staged.config.js",
+    "package.config.ts",
+    "node_modules/**"
+  ],
+  "rules": {
+    "no-console": ["error", {"allow": ["warn", "error"]}],
+    "no-unused-vars": ["error", {"args": "none", "vars": "all", "ignoreRestSiblings": true}],
+    "max-depth": ["error", 4],
+    "max-nested-callbacks": ["error", 3],
+    "max-params": ["error", 5],
+    "max-statements": ["warn", 50],
+    "complexity": ["warn", 30],
+    "no-restricted-globals": ["error", "event"],
+    "no-restricted-imports": ["error", "underscore", "jquery"],
+    "no-warning-comments": ["warn", {"location": "anywhere", "terms": ["todo", "fixme", "xxx"]}],
+    "typescript/no-explicit-any": "error",
+    "react-hooks/rules-of-hooks": "error",
+    "react-hooks/exhaustive-deps": "warn"
+  }
+}
